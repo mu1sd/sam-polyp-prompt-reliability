@@ -1,0 +1,12 @@
+﻿cff-version: 1.2.0
+title: "Beyond Clean-Prompt Dice: Reliability Assessment of SAM-Family Polyp Segmentation Using Prompt-Induced Output Instability"
+message: "If you use this code or result package, please cite the associated preprint."
+type: software
+authors:
+  - family-names: Li
+    given-names: Dianyuan
+year: 2026
+license: MIT
+repository-code: "https://github.com/mu1sd/sam-polyp-prompt-reliability"
+abstract: "Code, figures, source data, and manuscript assets for a prompt-perturbation reliability analysis of SAM-family polyp segmentation models."
+

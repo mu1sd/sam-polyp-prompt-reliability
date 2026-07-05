@@ -1,0 +1,13 @@
+dataset,model,prompt_family,OR_0.1,CI95_low_OR_0.1,CI95_high_OR_0.1,OR_1SD,CI95_low_OR_1SD,CI95_high_OR_1SD,p_value,n_samples,n_images,failure_rate,method
+CVC-ClinicDB,MobileSAM,box_scale,2.0728,1.9299,2.2262,4.2844,3.7151,4.9410,5.5547e-89,1836,612,0.2391,cluster_robust_logit
+CVC-ClinicDB,MobileSAM,box_shift,1.8162,1.6456,2.0044,3.7151,2.9908,4.6149,1.8978e-32,1836,612,0.2271,cluster_robust_logit
+CVC-ClinicDB,SAM-B,box_scale,2.7880,2.5146,3.0912,15.2563,11.5958,20.0723,2.0544e-84,1836,612,0.2723,cluster_robust_logit
+CVC-ClinicDB,SAM-B,box_shift,2.4142,2.1034,2.7708,9.2731,6.5465,13.1354,4.6972e-36,1836,612,0.2838,cluster_robust_logit
+CVC-ColonDB,MobileSAM,box_scale,2.3201,2.0139,2.6730,5.4884,4.1215,7.3085,2.2481e-31,1140,380,0.2193,cluster_robust_logit
+CVC-ColonDB,MobileSAM,box_shift,2.0470,1.7896,2.3415,4.8656,3.6160,6.5469,1.4933e-25,1140,380,0.2053,cluster_robust_logit
+CVC-ColonDB,SAM-B,box_scale,2.6132,2.2890,2.9833,10.4966,7.5903,14.5158,7.4701e-46,1140,380,0.2105,cluster_robust_logit
+CVC-ColonDB,SAM-B,box_shift,2.1321,1.7971,2.5295,6.6432,4.3325,10.1865,3.8717e-18,1140,380,0.2307,cluster_robust_logit
+Kvasir-SEG,MobileSAM,box_scale,2.5645,2.2998,2.8596,4.2767,3.6151,5.0595,2.0433e-64,3000,1000,0.2567,cluster_robust_logit
+Kvasir-SEG,MobileSAM,box_shift,1.6368,1.5296,1.7516,2.8528,2.4698,3.2952,4.3326e-46,3000,1000,0.2503,cluster_robust_logit
+Kvasir-SEG,SAM-B,box_scale,2.4759,2.2804,2.6883,11.2329,9.0189,13.9903,1.9352e-103,3000,1000,0.3250,cluster_robust_logit
+Kvasir-SEG,SAM-B,box_shift,2.1870,1.9607,2.4394,5.8549,4.5749,7.4929,8.6758e-45,3000,1000,0.3227,cluster_robust_logit

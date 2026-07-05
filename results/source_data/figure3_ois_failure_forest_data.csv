@@ -1,0 +1,13 @@
+dataset,model,prompt_family,OR0.1,CI_low,CI_high,OR1SD,p,label,annotation
+ClinicDB,MobileSAM,scale,2.073,1.93,2.226,4.284,<0.001,ClinicDB | MobileSAM | scale,"2.073 [1.930, 2.226]"
+ClinicDB,MobileSAM,shift,1.816,1.646,2.004,3.715,<0.001,ClinicDB | MobileSAM | shift,"1.816 [1.646, 2.004]"
+ClinicDB,SAM-B,scale,2.788,2.515,3.091,15.256,<0.001,ClinicDB | SAM-B | scale,"2.788 [2.515, 3.091]"
+ClinicDB,SAM-B,shift,2.414,2.103,2.771,9.273,<0.001,ClinicDB | SAM-B | shift,"2.414 [2.103, 2.771]"
+ColonDB,MobileSAM,scale,2.32,2.014,2.673,5.488,<0.001,ColonDB | MobileSAM | scale,"2.320 [2.014, 2.673]"
+ColonDB,MobileSAM,shift,2.047,1.79,2.342,4.866,<0.001,ColonDB | MobileSAM | shift,"2.047 [1.790, 2.342]"
+ColonDB,SAM-B,scale,2.613,2.289,2.983,10.497,<0.001,ColonDB | SAM-B | scale,"2.613 [2.289, 2.983]"
+ColonDB,SAM-B,shift,2.132,1.797,2.53,6.643,<0.001,ColonDB | SAM-B | shift,"2.132 [1.797, 2.530]"
+Kvasir,MobileSAM,scale,2.565,2.3,2.86,4.277,<0.001,Kvasir | MobileSAM | scale,"2.565 [2.300, 2.860]"
+Kvasir,MobileSAM,shift,1.637,1.53,1.752,2.853,<0.001,Kvasir | MobileSAM | shift,"1.637 [1.530, 1.752]"
+Kvasir,SAM-B,scale,2.476,2.28,2.688,11.233,<0.001,Kvasir | SAM-B | scale,"2.476 [2.280, 2.688]"
+Kvasir,SAM-B,shift,2.187,1.961,2.439,5.855,<0.001,Kvasir | SAM-B | shift,"2.187 [1.961, 2.439]"

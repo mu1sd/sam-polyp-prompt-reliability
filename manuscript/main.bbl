@@ -1,0 +1,191 @@
+\begin{thebibliography}{10}
+
+\bibitem{medsam2024}
+{Ma J, He Y, Li F, Han L, You C, Wang B}.
+\newblock Segment anything in medical images.
+\newblock Nature Communications, 2024;15:654., 2024.
+
+\bibitem{pranet2020}
+{Fan D-P, Ji G-P, Zhou T, Chen G, Fu H, Shen J, Shao L}.
+\newblock Pranet: Parallel reverse attention network for polyp segmentation.
+\newblock Medical Image Computing and Computer Assisted Intervention – MICCAI
+  2020, 2020;12266:263-273., 2020.
+
+\bibitem{litjens2017survey}
+{Litjens G, Kooi T, Bejnordi B E, Setio A A A, Ciompi F, Ghafoorian M, et al}.
+\newblock A survey on deep learning in medical image analysis.
+\newblock Medical Image Analysis, 2017;42:60-88., 2017.
+
+\bibitem{gupta2024polypreview}
+{Gupta M, Mishra A}.
+\newblock A systematic review of deep learning based image segmentation to
+  detect polyp.
+\newblock Artificial Intelligence Review, 2024., 2024.
+
+\bibitem{unet2015}
+{Ronneberger O, Fischer P, Brox T}.
+\newblock U-net: Convolutional networks for biomedical image segmentation.
+\newblock Medical Image Computing and Computer Assisted Intervention – MICCAI
+  2015, 2015;9351:234-241., 2015.
+
+\bibitem{taha2015metrics}
+{Taha AA, Hanbury A}.
+\newblock Metrics for evaluating 3d medical image segmentation: analysis,
+  selection, and tool.
+\newblock BMC Medical Imaging, 2015;15:29., 2015.
+
+\bibitem{nnunet2021}
+{Isensee F, Jaeger P F, Kohl S A A, Petersen J, Maier-Hein K H}.
+\newblock nnu-net: a self-configuring method for deep learning-based biomedical
+  image segmentation.
+\newblock Nature Methods, 2021;18(2):203-211., 2021.
+
+\bibitem{sam2023}
+{Kirillov A, Mintun E, Ravi N, Mao H, Rolland C, Gustafson L, et al}.
+\newblock Segment anything.
+\newblock Proceedings of the IEEE/CVF International Conference on Computer
+  Vision (ICCV), 2023:4015-4026., 2023.
+
+\bibitem{medicalsam2024}
+{Huang Y, Yang X, Liu L, Zhou H, Chang A, Zhou X, et al}.
+\newblock Segment anything model for medical images? medical image analysis,
+  2024;92:103061., 2024.
+
+\bibitem{sammedicalreview2025}
+{Ali M, Wu T, Hu H, Luo Q, Xu D, Zheng W, Jin N, Yang C}.
+\newblock A review of the segment anything model (sam) for medical image
+  analysis: Accomplishments and perspectives.
+\newblock Computerized Medical Imaging and Graphics, 2025;118:102473., 2025.
+
+\bibitem{samu2024}
+{Deng G, Zou K, Ren K, Wang M, Yuan X, Ying S, Fu H}.
+\newblock Sam-u: Multi-box prompts triggered uncertainty estimation for
+  reliable sam in medical image.
+\newblock Medical Image Computing and Computer Assisted Intervention – MICCAI
+  2023 Workshops, 2024:368-377., 2023.
+
+\bibitem{sammedicalreview2026}
+{Xiao H, Liu S, Liu X, Qian L, Jiang J}.
+\newblock Segment anything model for medical image segmentation: A review.
+\newblock Computerized Medical Imaging and Graphics, 2026;127:102789., 2026.
+
+\bibitem{medicalsamadapter2025}
+{Wu J, Wang Z, Hong M, Ji W, Fu H, Xu Y, Xu M, Jin Y}.
+\newblock Medical sam adapter: Adapting segment anything model for medical
+  image segmentation.
+\newblock Medical Image Analysis, 2025;99:103547., 2025.
+
+\bibitem{oneprompt2024}
+{Wu J, Xu M}.
+\newblock One-prompt to segment all medical images.
+\newblock Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR), 2024:11302-11312., 2024.
+
+\bibitem{tajbakhsh2015polypdetection}
+{Tajbakhsh N, Gurudu S R, Liang J}.
+\newblock Automatic polyp detection in colonoscopy videos using an ensemble of
+  convolutional neural networks.
+\newblock IEEE International Symposium on Biomedical Imaging, 2015:79-83.,
+  2015.
+
+\bibitem{kendall2017uncertainty}
+{Kendall A, Gal Y}.
+\newblock What uncertainties do we need in bayesian deep learning for computer
+  vision? advances in neural information processing systems,
+  2017;30:5574-5584., 2017.
+
+\bibitem{selectiveclassification2017}
+{Geifman Y, El-Yaniv R}.
+\newblock Selective classification for deep neural networks.
+\newblock Advances in Neural Information Processing Systems,
+  2017;30:4878-4887., 2017.
+
+\bibitem{structuraluncertainty2025}
+{Yang B, Zhang X, Zhang H, Li S, Higashita R, Liu J}.
+\newblock Structural uncertainty estimation for medical image segmentation.
+\newblock Medical Image Analysis, 2025;101:103602., 2025.
+
+\bibitem{mobilesam2023}
+{Zhang C, Han D, Qiao Y, Kim J U, Bae S-H, Lee S, Hong C S}.
+\newblock Faster segment anything: Towards lightweight sam for mobile
+  applications.
+\newblock Technical report, 2023., 2023.
+
+\bibitem{kvasirseg2020}
+{Jha D, Smedsrud P H, Riegler M A, Halvorsen P, de Lange T, Johansen D,
+  Johansen H D}.
+\newblock Kvasir-seg: A segmented polyp dataset.
+\newblock MultiMedia Modeling, 2020;11962:451-462., 2020.
+
+\bibitem{clinicdb2015}
+{Bernal J, Sánchez F J, Fernández-Esparrach G, Gil D, Rodríguez C, Vilariño
+  F}.
+\newblock Wm-dova maps for accurate polyp highlighting in colonoscopy:
+  Validation vs. saliency maps from physicians.
+\newblock Computerized Medical Imaging and Graphics, 2015;43:99-111., 2015.
+
+\bibitem{colondb2012}
+{Bernal J, Sánchez J, Vilariño F}.
+\newblock Towards automatic polyp detection with a polyp appearance model.
+\newblock Pattern Recognition, 2012;45(9):3166-3182., 2012.
+
+\bibitem{guo2017calibration}
+{Guo C, Pleiss G, Sun Y, Weinberger K Q}.
+\newblock On calibration of modern neural networks.
+\newblock International Conference on Machine Learning, 2017;70:1321-1330.,
+  2017.
+
+\bibitem{hendrycks2017ood}
+{Hendrycks D, Gimpel K}.
+\newblock A baseline for detecting misclassified and out-of-distribution
+  examples in neural networks.
+\newblock International Conference on Learning Representations, 2017., 2017.
+
+\bibitem{dropoutbayesian2016}
+{Gal Y, Ghahramani Z}.
+\newblock Dropout as a bayesian approximation: Representing model uncertainty
+  in deep learning.
+\newblock Proceedings of the 33rd International Conference on Machine Learning
+  (ICML), 2016;48:1050-1059., 2016.
+
+\bibitem{deepensembles2017}
+{Lakshminarayanan B, Pritzel A, Blundell C}.
+\newblock Simple and scalable predictive uncertainty estimation using deep
+  ensembles.
+\newblock Advances in Neural Information Processing Systems,
+  2017;30:6402-6413., 2017.
+
+\bibitem{selectivenet2019}
+{Geifman Y, Uziel G, El-Yaniv R}.
+\newblock Selectivenet: A deep neural network with an integrated reject option.
+\newblock International Conference on Machine Learning, 2019;97:2151-2159.,
+  2019.
+
+\bibitem{efron1979bootstrap}
+{Efron B}.
+\newblock Bootstrap methods: Another look at the jackknife.
+\newblock The Annals of Statistics, 1979;7(1):1-26., 1979.
+
+\bibitem{chungromano2013}
+{Chung E, Romano J P}.
+\newblock Exact and asymptotically robust permutation tests.
+\newblock The Annals of Statistics, 2013;41(2):484-507., 2013.
+
+\bibitem{liangzeger1986}
+{Liang K-Y, Zeger S L}.
+\newblock Longitudinal data analysis using generalized linear models.
+\newblock Biometrika, 1986;73(1):13-22., 1986.
+
+\bibitem{cameronmiller2015}
+{Cameron A C, Miller D L}.
+\newblock A practitioner’s guide to cluster-robust inference.
+\newblock Journal of Human Resources, 2015;50(2):317-372., 2015.
+
+\bibitem{benjaminihochberg1995}
+{Benjamini Y, Hochberg Y}.
+\newblock Controlling the false discovery rate: A practical and powerful
+  approach to multiple testing.
+\newblock Journal of the Royal Statistical Society Series B,
+  1995;57(1):289-300., 1995.
+
+\end{thebibliography}

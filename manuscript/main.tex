@@ -1,0 +1,235 @@
+% !TeX program = pdflatex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{adjustbox}
+\usepackage{hyperref}
+\graphicspath{{../}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.15}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\raggedbottom
+
+\title{Beyond Clean-Prompt Dice: Reliability Assessment of SAM-Family Polyp Segmentation Using Prompt-Induced Output Instability}
+\author{
+Dianyuan Li$^{*}$\\
+\small Independent Researcher, China\\
+\small $^{*}$Corresponding author: [EMAIL TO BE FILLED BY AUTHOR]
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Promptable medical image segmentation models are often evaluated under ideal box prompts derived from ground-truth masks, although box prompts in practical workflows may be shifted, too tight, or too loose. We developed a prompt-perturbation reliability assessment for SAM-family polyp segmentation across Kvasir-SEG, CVC-ClinicDB, and CVC-ColonDB. MobileSAM and SAM-B were evaluated as primary models, with MedSAM included only as an H1 supplementary baseline. We quantified clean-to-perturbed inter-model Dice gap amplification, defined a consistency-based, ground-truth-free output-instability signal, the Output Instability Score (OIS), and evaluated OIS--failure association and OIS-based selective rejection. Prompt perturbation amplified the MobileSAM versus SAM-B Dice gap in all three datasets, with gap deltas of 0.0374 for Kvasir-SEG, 0.0419 for CVC-ClinicDB, and 0.0155 for CVC-ColonDB. In cluster-robust logistic regression adjusted for perturbation severity and predicted mask area, the odds ratio for Dice-defined failure per 0.1 OIS increase ranged from 1.64 to 2.79 across 12 dataset-model-prompt-family strata. At 70\% coverage, OIS-based selective rejection improved retained Dice by 0.0861 on average and reduced the retained failure rate by 0.1843 relative to random rejection. These findings indicate that clean-prompt Dice, perturbation robustness, and retained-set reliability are not interchangeable criteria for promptable medical segmentation. OIS provides a ground-truth-free risk-ranking signal at ranking time, but this study does not constitute mask correction, clinical validation, or deployment-ready evidence.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Segment Anything; prompt perturbation; polyp segmentation; output instability; reliability; selective rejection; risk-coverage analysis
+
+\section{Introduction}
+Medical image segmentation underpins screening, diagnostic assistance, quantitative lesion assessment, and treatment planning. In gastrointestinal endoscopy, colorectal polyp segmentation is particularly important because accurate lesion delineation supports localization, morphology analysis, and downstream computer-aided diagnosis \cite{medsam2024,pranet2020,litjens2017survey,gupta2024polypreview}. Conventional medical segmentation systems are usually trained for a specific organ, lesion type, or dataset, and are evaluated under fixed task settings using overlap metrics such as Dice and intersection-over-union (IoU) \cite{unet2015,taha2015metrics,nnunet2021}. The emergence of large-scale vision foundation models, especially the Segment Anything Model (SAM), has shifted part of this evaluation landscape toward promptable segmentation, where boxes, points, or masks specify the target region at inference time \cite{sam2023,medicalsam2024,sammedicalreview2025}.
+
+This flexibility also changes what reliability means. In promptable segmentation, the output depends not only on image content and model parameters, but also on the type, location, and quality of the prompt \cite{medicalsam2024,samu2024,sammedicalreview2026}. Existing medical SAM evaluations often use a tight bounding box derived from the ground-truth mask as a reproducible benchmark input and report Dice or IoU under this clean-prompt condition \cite{medicalsam2024,medicalsamadapter2025,oneprompt2024}. This design is useful for standardized comparison, but it assumes an accurate and stable prompt. In real or near-real workflows, box prompts may arise from rough manual interaction, non-expert annotation, detector outputs, or other localization modules, and may therefore be shifted, too tight, or too loose \cite{samu2024,tajbakhsh2015polypdetection}.
+
+Prompt perturbation analysis addresses a reliability question that clean-prompt Dice alone cannot answer: do models that appear similar under ideal prompts remain similarly reliable when the prompt is imperfect? For promptable medical segmentation, a small clean-prompt Dice gap does not imply comparable robustness to prompt error. Perturbation analysis may also provide information about individual predictions when ground-truth masks are unavailable. If nearby prompts produce inconsistent masks for the same image, the prediction is plausibly more sensitive to prompt error and may require review. This idea connects prompt perturbation to uncertainty estimation and selective prediction, but adapts it to the prompt-dependent setting of SAM-family segmentation \cite{samu2024,kendall2017uncertainty,selectiveclassification2017,structuraluncertainty2025}.
+
+Here we present a focused reliability study of SAM-family polyp segmentation under controlled box-prompt perturbations. We evaluated MobileSAM and SAM-B as primary models on Kvasir-SEG, CVC-ClinicDB, and CVC-ColonDB, and included MedSAM only as an H1 supplementary medical-domain baseline \cite{medsam2024,sam2023,mobilesam2023,kvasirseg2020,clinicdb2015,colondb2012}. The study asks three linked questions. First, does perturbation amplify the clean-prompt Dice gap between MobileSAM and SAM-B? Second, can an Output Instability Score (OIS), computed without ground-truth masks from disagreement among nearby prompt predictions, identify failure-prone predictions? Third, can OIS support selective rejection and retained-set risk triage?
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig1_overview.png}
+\caption{Overview of the prompt-perturbation reliability analysis. The study evaluates SAM-family models on Kvasir-SEG, CVC-ClinicDB, and CVC-ColonDB under ideal and perturbed box prompts. Ground-truth masks are used only for benchmark prompt construction and post hoc evaluation, not for OIS computation, risk ranking, prompt correction, or prediction modification.}
+\label{fig:overview}
+\end{figure}
+
+\section{Related work}
+\subsection{SAM-family models and promptable medical segmentation}
+Medical image segmentation has long relied on task-specific architectures and fixed-input evaluation protocols \cite{litjens2017survey,unet2015,taha2015metrics,nnunet2021}. SAM introduced a promptable segmentation paradigm in which a general model can segment targets specified by boxes, points, or masks \cite{sam2023}. Subsequent work explored SAM-family models in medical imaging, including MedSAM, MobileSAM, and medical adaptation strategies \cite{medsam2024,medicalsam2024,sammedicalreview2025,medicalsamadapter2025,mobilesam2023}. These studies established the potential of promptable segmentation, but they also showed that performance varies across organs, modalities, prompt types, and annotation settings.
+
+Many medical SAM benchmarks use ground-truth-derived box prompts as standardized inputs \cite{medicalsam2024,medicalsamadapter2025,oneprompt2024}. This is appropriate for reproducible model comparison, yet it does not directly evaluate reliability under prompt error. A model that performs well with an ideal box may still be brittle when the prompt is shifted or scaled. This limitation is especially relevant for semi-automatic annotation and detector-assisted workflows, where box prompts may be approximate rather than exact.
+
+\subsection{Box-prompt quality and prompt sensitivity}
+Prompts are not auxiliary metadata in promptable segmentation. They are conditioning inputs that shape target localization and mask decoding \cite{sam2023}. For box prompts, location, scale, and coverage provide the spatial prior that constrains the predicted mask. When the box is derived from a ground-truth mask, this prior is unusually accurate. When the box is drawn by a user or generated by a detector, it may contain center shifts, tight boundaries, or loose scale errors \cite{samu2024,tajbakhsh2015polypdetection}.
+
+This issue is important for polyp segmentation because polyps vary in size, shape, boundary clarity, and background context \cite{pranet2020,gupta2024polypreview,kvasirseg2020}. Small prompt changes may alter how a promptable model separates lesion tissue from surrounding mucosa. Although previous studies have shown that SAM-family outputs depend on prompt type and prompt quality \cite{medicalsam2024,sammedicalreview2025,samu2024}, controlled box-shift and box-scale perturbations have not been widely used as reliability stress tests in polyp segmentation.
+
+\subsection{Output instability and selective risk triage}
+Mean Dice or IoU summarizes group-level accuracy but does not determine whether an individual prediction is safe to keep without review. These metrics also require ground-truth masks, limiting their use to offline evaluation \cite{taha2015metrics}. In practical prompt-dependent workflows, the more relevant question is whether a model can provide a signal that a particular prediction may be unstable or failure-prone when ground truth is unavailable \cite{selectiveclassification2017,guo2017calibration,hendrycks2017ood}.
+
+Prediction consistency under test-time perturbation has been widely used in uncertainty estimation, calibration, and selective prediction \cite{kendall2017uncertainty,selectiveclassification2017,structuraluncertainty2025,dropoutbayesian2016,deepensembles2017}. For SAM-family models, nearby box prompts provide a task-relevant perturbation source. If predictions remain consistent across nearby boxes, the model appears stable to prompt error. If predictions diverge sharply, the output can be flagged as higher risk. Selective rejection formalizes this idea by retaining low-risk predictions and rejecting high-risk predictions for review \cite{selectiveclassification2017,selectivenet2019}.
+
+\section{Methods}
+\subsection{Study design, datasets, and models}
+This was a focused reliability evaluation of promptable medical segmentation models. We did not train a new model and did not correct predicted masks. Instead, we assessed how ideal prompts, controlled prompt perturbations, output instability, and selective rejection relate to segmentation reliability.
+
+The analysis included three public polyp segmentation datasets: Kvasir-SEG (1000 images), CVC-ClinicDB (612 images), and CVC-ColonDB (380 images) \cite{kvasirseg2020,clinicdb2015,colondb2012}. All three datasets were used for the primary H1 gap-amplification analysis, the H2 OIS-failure association analysis, and the H3 selective-rejection analysis. MobileSAM and SAM-B were the primary models. MedSAM was evaluated only as an H1 supplementary baseline and was not included in OIS-failure modelling or selective rejection \cite{medsam2024,sam2023,medicalsamadapter2025,mobilesam2023}.
+
+Ground-truth masks were used only for three purposes: constructing standardized benchmark box prompts, computing post hoc evaluation metrics, and defining Dice-based failure labels. Ground truth was not used to compute OIS, rank predictions, perform selective rejection, generate corrective prompts, or modify predicted masks.
+
+\subsection{Ideal box prompts and controlled perturbations}
+For each image, the ideal benchmark box was defined as the minimum bounding rectangle of the foreground ground-truth mask. This box established a reproducible clean-prompt condition for model comparison \cite{medicalsam2024,medicalsamadapter2025,oneprompt2024}. Because it is derived from the ground-truth mask, it should be interpreted as a standardized benchmark input rather than a clinical interaction prompt.
+
+Two perturbation families were generated from the ideal box. In box-shift perturbation, box width and height were fixed while the box center was translated along a random direction. If the ideal box had width $w$ and height $h$, the diagonal length was $d=\sqrt{w^2+h^2}$, and the shift distance was $\Delta=\rho d$. The primary analysis used $\rho=0.05$, $0.10$, and $0.20$; $\rho=0.30$ was retained as a stress condition but was not aggregated into the main perturbation set.
+
+In box-scale perturbation, the box center was fixed and the width and height were scaled proportionally, with $w'=sw$ and $h'=sh$. The scale factor $s=0.8$ represented a tight box, whereas $s=1.2$ and $s=1.5$ represented loose boxes. The unperturbed scale $s=1.0$ was used as a reference condition and was not included in the main perturbation aggregation. All perturbed boxes were clipped to image boundaries, and all random processes used fixed seeds.
+
+\subsection{Metrics, OIS, and failure definition}
+Dice was the primary metric for inter-model gap analysis, Dice-defined failure, and retained-set reliability \cite{taha2015metrics}. IoU was used as a supplementary robustness metric. Post hoc Dice-defined failure was primarily defined as Dice $<0.7$, with sensitivity analyses at Dice $<0.5$, $<0.6$, and $<0.8$.
+
+For the same image, model, and perturbation family, let $M_1,\ldots,M_K$ denote masks generated by nearby prompts. OIS was defined as the complement of mean pairwise Dice consistency:
+\[
+\mathrm{OIS}(x,p)=1-\frac{2}{K(K-1)}\sum_{i<j}\mathrm{Dice}(M_i,M_j).
+\]
+Higher OIS indicates less stable output under nearby prompt perturbations. OIS uses only predicted masks and prompt perturbations. It does not use ground-truth masks \cite{samu2024,kendall2017uncertainty}.
+
+\subsection{Statistical analysis}
+H1 tested whether prompt perturbation amplified the MobileSAM versus SAM-B Dice gap. For each dataset, the model gap was defined as $\mathrm{Dice}_{MobileSAM}-\mathrm{Dice}_{SAM-B}$. Gap delta was defined as perturbed gap minus clean gap. Bootstrap 95\% confidence intervals were computed at the image level, and one-sided paired permutation tests assessed whether gap delta was greater than zero \cite{efron1979bootstrap,chungromano2013}.
+
+H2 tested whether OIS was associated with Dice-defined failure. Logistic regression used Dice $<0.7$ as the primary outcome. Each model adjusted for standardized perturbation severity and standardized predicted mask area, with image-level cluster-robust standard errors \cite{liangzeger1986,cameronmiller2015}. Results were reported as odds ratios per 0.1 OIS increase and per one standard deviation OIS increase. These analyses estimate association, not causality. The observation unit was a prediction-level record within each dataset-model-prompt-family stratum. OIS was computed at the image-model-prompt-family level and assigned to the corresponding perturbed-prompt observations within that family. Perturbation severity and predicted mask area were standardized before model fitting.
+
+H3 evaluated OIS-based selective rejection. Within each dataset-model-prompt-family stratum, predictions were ranked from low to high OIS. Low-OIS predictions were retained first, and high-OIS predictions were rejected first. Retained Dice and retained failure rate were evaluated at 100\%, 90\%, 80\%, 70\%, 60\%, and 50\% coverage. Coverage was defined as the proportion of prediction records retained within each dataset-model-prompt-family stratum. Random rejection was repeated 500 times as a descriptive baseline. False-discovery-rate correction was applied across related comparisons \cite{selectiveclassification2017,selectivenet2019,benjaminihochberg1995}.
+
+\section{Results}
+\subsection{Prompt perturbation amplified the MobileSAM--SAM-B Dice gap}
+Controlled box-prompt perturbations amplified the Dice gap between MobileSAM and SAM-B in all three datasets. Under clean prompts, the inter-model gap was modest. Under perturbed prompts, the gap increased consistently, indicating that clean-prompt model comparison can underestimate reliability differences under non-ideal prompt conditions.
+
+In Kvasir-SEG, gap delta was 0.0374 (95\% CI 0.0287--0.0460, $p=0.0001$). In CVC-ClinicDB, gap delta was 0.0419 (95\% CI 0.0327--0.0510, $p=0.0001$). In CVC-ColonDB, gap delta was 0.0155 (95\% CI 0.0032--0.0284, $p=0.0087$). Although the effect was smaller in CVC-ColonDB, its direction was consistent with the other datasets.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.32\textheight,keepaspectratio]{figures/fig2_h1_gap_amplification.pdf}
+\caption{Prompt-perturbation-induced Dice gap amplification across three datasets. Clean and perturbed gaps are shown for Kvasir-SEG, CVC-ClinicDB, and CVC-ColonDB.}
+\label{fig:h1}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\captionof{table}{Prompt-perturbation-induced inter-model Dice gap amplification.}
+\label{tab:h1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=0.92\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & $n$ & Clean & Perturbed & $\Delta$gap & 95\% CI & $p$ \\
+\midrule
+Kvasir-SEG & 1000 & 0.0485 & 0.0859 & 0.0374 & 0.0287--0.0460 & 0.0001 \\
+CVC-ClinicDB & 612 & 0.0166 & 0.0584 & 0.0419 & 0.0327--0.0510 & 0.0001 \\
+CVC-ColonDB & 380 & 0.0167 & 0.0322 & 0.0155 & 0.0032--0.0284 & 0.0087 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{OIS was consistently associated with Dice-defined failure}
+OIS showed a positive association with post hoc Dice-defined failure across all 12 dataset-model-prompt-family strata. The primary failure threshold was Dice $<0.7$. All logistic models adjusted for standardized perturbation severity and standardized predicted mask area and used image-level cluster-robust standard errors.
+
+Across the 12 strata, the odds ratio per 0.1 increase in OIS ranged from 1.6368 to 2.7880, and all strata were statistically significant. This indicates that predictions with greater output instability under nearby prompts were more likely to correspond to low-Dice failure. Threshold sensitivity analyses at Dice $<0.5$, $<0.6$, $<0.7$, and $<0.8$ showed consistent association directions, suggesting that the result was not driven by a single failure threshold.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_ois_failure_forest.pdf}
+\caption{Cluster-robust association between OIS and Dice-defined failure. Points show the odds ratio for Dice $<0.7$ failure per 0.1 increase in OIS. Horizontal lines show 95\% confidence intervals. The dashed vertical line denotes OR=1.}
+\label{fig:h2}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Cluster-robust logistic regression of OIS and Dice-defined failure.}
+\label{tab:h2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllrrrl}
+\toprule
+Dataset & Prompt & Model & OR$_{0.1}$ & OR$_{1SD}$ & 95\% CI & $p$ \\
+\midrule
+ClinicDB & scale & MobileSAM & 2.073 & 4.284 & [1.930, 2.226] & $<0.001$ \\
+ClinicDB & shift & MobileSAM & 1.816 & 3.715 & [1.646, 2.004] & $<0.001$ \\
+ClinicDB & scale & SAM-B & 2.788 & 15.256 & [2.515, 3.091] & $<0.001$ \\
+ClinicDB & shift & SAM-B & 2.414 & 9.273 & [2.103, 2.771] & $<0.001$ \\
+ColonDB & scale & MobileSAM & 2.320 & 5.488 & [2.014, 2.673] & $<0.001$ \\
+ColonDB & shift & MobileSAM & 2.047 & 4.866 & [1.790, 2.342] & $<0.001$ \\
+ColonDB & scale & SAM-B & 2.613 & 10.497 & [2.289, 2.983] & $<0.001$ \\
+ColonDB & shift & SAM-B & 2.132 & 6.643 & [1.797, 2.530] & $<0.001$ \\
+Kvasir & scale & MobileSAM & 2.565 & 4.277 & [2.300, 2.860] & $<0.001$ \\
+Kvasir & shift & MobileSAM & 1.637 & 2.853 & [1.530, 1.752] & $<0.001$ \\
+Kvasir & scale & SAM-B & 2.476 & 11.233 & [2.280, 2.688] & $<0.001$ \\
+Kvasir & shift & SAM-B & 2.187 & 5.855 & [1.961, 2.439] & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{OIS-based selective rejection improved retained-set reliability}
+OIS-based selective rejection prioritized predictions with lower output instability. At 70\% coverage, it improved retained Dice and reduced retained failure rate relative to random rejection in all 12 strata.
+
+The mean retained Dice improvement was 0.0861, with observed stratum-level improvements ranging from 0.0614 to 0.1075. The mean failure-rate reduction was 0.1843, with a range of 0.0870 to 0.2686. Here, failure-rate reduction is defined as the random-rejection failure rate minus the OIS-rejection failure rate. These results support OIS as a risk-ranking signal for retained-set triage, not as a correction mechanism.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\linewidth,height=0.27\textheight,keepaspectratio]{figures/fig4_selective_rejection.pdf}
+\caption{OIS-based selective rejection at 70\% coverage. Points indicate the mean effect across 12 strata, and horizontal ranges indicate the observed stratum-level range. Positive $\Delta$Dice indicates higher retained Dice, whereas negative $\Delta$Failure indicates a lower retained failure rate. The analysis compares OIS-based rejection with random rejection repeated 500 times.}
+\label{fig:h3}
+\end{figure}
+
+\subsection{Qualitative examples showed prompt-sensitive high-OIS cases}
+Qualitative examples supported the statistical findings. Low-OIS cases tended to preserve similar masks across nearby prompts and maintained higher Dice. High-OIS cases more often showed visible mask drift, missed lesion regions, or background leakage after small prompt shifts or scale changes. These examples illustrate why OIS can flag review-worthy predictions even though it does not prove that every high-OIS prediction is a failure.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth,height=0.52\textheight,keepaspectratio]{figures/fig5_qualitative_examples.png}
+\caption{Qualitative examples of low-OIS and high-OIS prompt sensitivity. The examples illustrate stable predictions under nearby prompts versus visually unstable predictions that are more suitable for review or re-prompting.}
+\label{fig:qual}
+\end{figure}
+
+\subsection{Supplementary analyses supported the main interpretation}
+Baseline and ablation analyses showed that OIS achieved the best AUROC in 11 of 12 primary strata and the best PR-AUC in all 12 strata under the Dice $<0.7$ failure definition. The only AUROC exception was Kvasir-SEG/MobileSAM/box-scale, where max-pair Dice instability slightly exceeded OIS. Area-based baselines did not explain the overall risk-ranking performance. IoU robustness checks supported the same qualitative trends, whereas MedSAM was retained only as an H1 supplementary baseline.
+
+\section{Discussion}
+This study shows that clean-prompt Dice can underestimate reliability differences among promptable medical segmentation models. Across three public polyp datasets, controlled box-shift and box-scale perturbations consistently amplified the MobileSAM versus SAM-B Dice gap. This finding extends prior medical SAM evaluations by shifting attention from ideal-prompt average performance to prompt-dependent reliability under controlled non-ideal inputs \cite{sam2023,medicalsam2024,sammedicalreview2025,samu2024,sammedicalreview2026}.
+
+The OIS analysis further suggests that prompt-induced output instability can serve as a consistency-based, ground-truth-free output-instability signal. OIS requires only multiple predictions generated from nearby prompts and does not require model confidence scores, probability calibration, or ground-truth masks. This design is consistent with broader uncertainty and selective-prediction principles, but the perturbation source is specific to promptable segmentation workflows \cite{samu2024,kendall2017uncertainty,structuraluncertainty2025}. The association between higher OIS and increased post hoc failure odds remained positive after adjustment for perturbation severity and predicted mask area.
+
+The selective-rejection analysis indicates that OIS can support retained-set risk triage. At fixed coverage, OIS-based rejection retained more reliable predictions than random rejection and reduced the retained failure rate. This should be interpreted conservatively. Rejection does not repair the mask, generate a better prompt, or replace human review. Rather, it provides a simple mechanism for prioritizing which predictions may be kept and which should be reviewed, re-prompted, or processed by additional safeguards \cite{selectiveclassification2017,selectivenet2019}.
+
+Several limitations should be considered. First, the study used three public polyp datasets, and the findings may not generalize to CT, MRI, ultrasound, three-dimensional volumes, other organs, or other lesion types. Second, box-shift and box-scale perturbations are controlled simulations, not real clinician prompts or real detector outputs. Third, the primary models were MobileSAM and SAM-B. MedSAM was included only for H1 supplementary analysis and did not support the H2 or H3 conclusions. Fourth, failure was defined post hoc by Dice thresholds. Although sensitivity analyses supported consistent trends, these thresholds are not clinical endpoints. Finally, local latency measurements and qualitative examples were descriptive and should not be interpreted as deployment validation.
+
+\section{Conclusion}
+Promptable medical segmentation models should not be evaluated only by clean-prompt Dice. In SAM-family polyp segmentation, controlled box-prompt perturbations revealed inter-model reliability gaps, and prompt-induced output instability was associated with Dice-defined failure. OIS provided a ground-truth-free signal for selective rejection and retained-set risk triage. These results support including prompt perturbation robustness, output instability, and risk-coverage analysis in reliability evaluation of promptable medical segmentation models, while recognizing that this study does not provide mask correction, clinical validation, or deployment-ready evidence.
+
+\section*{Data availability}
+The datasets analyzed in this study are publicly available. Kvasir-SEG, CVC-ClinicDB, and CVC-ColonDB can be accessed through their original dataset publications and public repositories. No private, institution-specific, or identifiable patient data were used in this study.
+
+\section*{Code availability}
+The analysis code, figure-generation scripts, source tables, and manuscript assets are publicly available at \url{https://github.com/mu1sd/sam-polyp-prompt-reliability}. The repository does not redistribute the original datasets or model checkpoints.
+
+\section*{Ethics statement}
+This study used only publicly available, de-identified image datasets and did not involve the collection of new patient data, direct interaction with human participants, or access to identifiable personal information. Therefore, institutional ethics approval and additional informed consent were not required for this secondary analysis.
+
+\section*{Conflict of interest}
+The author declares no competing interests.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Author contributions}
+Dianyuan Li conceived the study, designed the methodology, implemented the experiments, performed the statistical analyses, interpreted the results, prepared the figures and tables, and wrote and revised the manuscript.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

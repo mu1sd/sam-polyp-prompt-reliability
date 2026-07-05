@@ -1,0 +1,2 @@
+coverage,mean_retained_dice_improvement,mean_failure_rate_delta,mean_failure_rate_reduction,delta_dice_min,delta_dice_max,delta_failure_min,delta_failure_max,n_comparisons,max_fdr_p_value_dice,max_fdr_p_value_failure
+0.70,0.0861,-0.1843,0.1843,0.0614,0.1075,-0.2686,-0.0870,12,0.0020,0.0020

@@ -1,0 +1,439 @@
+﻿This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22>
+(c:/texlive/2023/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(c:/texlive/2023/texmf-dist/tex/latex/base/size11.clo))
+(c:/texlive/2023/texmf-dist/tex/latex/geometry/geometry.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/keyval.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/iftex/ifvtex.sty
+(c:/texlive/2023/texmf-dist/tex/generic/iftex/iftex.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/graphicx.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/graphics.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/trig.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(c:/texlive/2023/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/tools/array.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amstext.sty
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/caption/caption.sty
+(c:/texlive/2023/texmf-dist/tex/latex/caption/caption3.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/microtype/microtype.sty
+(c:/texlive/2023/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(c:/texlive/2023/texmf-dist/tex/latex/microtype/microtype.cfg))
+(c:/texlive/2023/texmf-dist/tex/latex/placeins/placeins.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/adjustbox/adjustbox.sty
+(c:/texlive/2023/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(c:/texlive/2023/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(c:/texlive/2023/texmf-dist/tex/generic/xkeyval/xkvutils.tex)))
+(c:/texlive/2023/texmf-dist/tex/latex/adjustbox/adjcalc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/adjustbox/trimclip.sty
+(c:/texlive/2023/texmf-dist/tex/latex/collectbox/collectbox.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/adjustbox/tc-pdftex.def))
+(c:/texlive/2023/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/varwidth/varwidth.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/hyperref.sty
+(c:/texlive/2023/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(c:/texlive/2023/texmf-dist/tex/generic/infwarerr/infwarerr.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/nameref.sty
+(c:/texlive/2023/texmf-dist/tex/latex/refcount/refcount.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(c:/texlive/2023/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(c:/texlive/2023/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/etexcmds/etexcmds.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/puenc.def)
+(c:/texlive/2023/texmf-dist/tex/latex/url/url.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/bitset/bitset.sty
+(c:/texlive/2023/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/hpdftex.def
+(c:/texlive/2023/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(c:/texlive/2023/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(c:/texlive/2023/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (c:/texlive/2023/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(c:/texlive/2023/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(c:/texlive/2023/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/color.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (./main.out)
+(./main.out) (c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(c:/texlive/2023/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(c:/texlive/2023/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+
+LaTeX Warning: Citation `medsam2024' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Citation `pranet2020' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Citation `litjens2017survey' on page 1 undefined on input line 4
+4.
+
+
+LaTeX Warning: Citation `gupta2024polypreview' on page 1 undefined on input lin
+e 44.
+
+
+LaTeX Warning: Citation `unet2015' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Citation `taha2015metrics' on page 1 undefined on input line 44.
+
+
+
+LaTeX Warning: Citation `nnunet2021' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Citation `sam2023' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 1 undefined on input line 44.
+
+
+LaTeX Warning: Citation `sammedicalreview2025' on page 1 undefined on input lin
+e 44.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `samu2024' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `sammedicalreview2026' on page 1 undefined on input lin
+e 46.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `medicalsamadapter2025' on page 1 undefined on input li
+ne 46.
+
+
+LaTeX Warning: Citation `oneprompt2024' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `samu2024' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `tajbakhsh2015polypdetection' on page 1 undefined on in
+put line 46.
+
+[1{c:/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Citation `samu2024' on page 2 undefined on input line 48.
+
+
+LaTeX Warning: Citation `kendall2017uncertainty' on page 2 undefined on input l
+ine 48.
+
+
+LaTeX Warning: Citation `selectiveclassification2017' on page 2 undefined on in
+put line 48.
+
+
+LaTeX Warning: Citation `structuraluncertainty2025' on page 2 undefined on inpu
+t line 48.
+
+
+LaTeX Warning: Citation `medsam2024' on page 2 undefined on input line 50.
+
+
+LaTeX Warning: Citation `sam2023' on page 2 undefined on input line 50.
+
+
+LaTeX Warning: Citation `mobilesam2023' on page 2 undefined on input line 50.
+
+
+LaTeX Warning: Citation `kvasirseg2020' on page 2 undefined on input line 50.
+
+
+LaTeX Warning: Citation `clinicdb2015' on page 2 undefined on input line 50.
+
+
+LaTeX Warning: Citation `colondb2012' on page 2 undefined on input line 50.
+
+
+LaTeX Warning: Citation `litjens2017survey' on page 2 undefined on input line 6
+1.
+
+
+LaTeX Warning: Citation `unet2015' on page 2 undefined on input line 61.
+
+
+LaTeX Warning: Citation `taha2015metrics' on page 2 undefined on input line 61.
+
+
+
+LaTeX Warning: Citation `nnunet2021' on page 2 undefined on input line 61.
+
+
+LaTeX Warning: Citation `sam2023' on page 2 undefined on input line 61.
+
+
+LaTeX Warning: Citation `medsam2024' on page 2 undefined on input line 61.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 2 undefined on input line 61.
+
+
+LaTeX Warning: Citation `sammedicalreview2025' on page 2 undefined on input lin
+e 61.
+
+
+LaTeX Warning: Citation `medicalsamadapter2025' on page 2 undefined on input li
+ne 61.
+
+
+LaTeX Warning: Citation `mobilesam2023' on page 2 undefined on input line 61.
+
+[2 <..//figures/fig1_overview.png (PNG copy)>]
+
+LaTeX Warning: Citation `medicalsam2024' on page 3 undefined on input line 63.
+
+
+LaTeX Warning: Citation `medicalsamadapter2025' on page 3 undefined on input li
+ne 63.
+
+
+LaTeX Warning: Citation `oneprompt2024' on page 3 undefined on input line 63.
+
+
+LaTeX Warning: Citation `sam2023' on page 3 undefined on input line 66.
+
+
+LaTeX Warning: Citation `samu2024' on page 3 undefined on input line 66.
+
+
+LaTeX Warning: Citation `tajbakhsh2015polypdetection' on page 3 undefined on in
+put line 66.
+
+
+LaTeX Warning: Citation `pranet2020' on page 3 undefined on input line 68.
+
+
+LaTeX Warning: Citation `gupta2024polypreview' on page 3 undefined on input lin
+e 68.
+
+
+LaTeX Warning: Citation `kvasirseg2020' on page 3 undefined on input line 68.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 3 undefined on input line 68.
+
+
+LaTeX Warning: Citation `sammedicalreview2025' on page 3 undefined on input lin
+e 68.
+
+
+LaTeX Warning: Citation `samu2024' on page 3 undefined on input line 68.
+
+
+LaTeX Warning: Citation `taha2015metrics' on page 3 undefined on input line 71.
+
+
+
+LaTeX Warning: Citation `selectiveclassification2017' on page 3 undefined on in
+put line 71.
+
+
+LaTeX Warning: Citation `guo2017calibration' on page 3 undefined on input line 
+71.
+
+
+LaTeX Warning: Citation `hendrycks2017ood' on page 3 undefined on input line 71
+.
+
+
+LaTeX Warning: Citation `kendall2017uncertainty' on page 3 undefined on input l
+ine 73.
+
+
+LaTeX Warning: Citation `selectiveclassification2017' on page 3 undefined on in
+put line 73.
+
+
+LaTeX Warning: Citation `structuraluncertainty2025' on page 3 undefined on inpu
+t line 73.
+
+
+LaTeX Warning: Citation `dropoutbayesian2016' on page 3 undefined on input line
+ 73.
+
+
+LaTeX Warning: Citation `deepensembles2017' on page 3 undefined on input line 7
+3.
+
+
+LaTeX Warning: Citation `selectiveclassification2017' on page 3 undefined on in
+put line 73.
+
+
+LaTeX Warning: Citation `selectivenet2019' on page 3 undefined on input line 73
+.
+
+[3]
+
+LaTeX Warning: Citation `kvasirseg2020' on page 4 undefined on input line 79.
+
+
+LaTeX Warning: Citation `clinicdb2015' on page 4 undefined on input line 79.
+
+
+LaTeX Warning: Citation `colondb2012' on page 4 undefined on input line 79.
+
+
+LaTeX Warning: Citation `medsam2024' on page 4 undefined on input line 79.
+
+
+LaTeX Warning: Citation `sam2023' on page 4 undefined on input line 79.
+
+
+LaTeX Warning: Citation `medicalsamadapter2025' on page 4 undefined on input li
+ne 79.
+
+
+LaTeX Warning: Citation `mobilesam2023' on page 4 undefined on input line 79.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 4 undefined on input line 84.
+
+
+LaTeX Warning: Citation `medicalsamadapter2025' on page 4 undefined on input li
+ne 84.
+
+
+LaTeX Warning: Citation `oneprompt2024' on page 4 undefined on input line 84.
+
+
+LaTeX Warning: Citation `taha2015metrics' on page 4 undefined on input line 91.
+
+
+
+LaTeX Warning: Citation `samu2024' on page 4 undefined on input line 97.
+
+
+LaTeX Warning: Citation `kendall2017uncertainty' on page 4 undefined on input l
+ine 97.
+
+
+LaTeX Warning: Citation `efron1979bootstrap' on page 4 undefined on input line 
+100.
+
+
+LaTeX Warning: Citation `chungromano2013' on page 4 undefined on input line 100
+.
+
+[4]
+
+LaTeX Warning: Citation `liangzeger1986' on page 5 undefined on input line 102.
+
+
+
+LaTeX Warning: Citation `cameronmiller2015' on page 5 undefined on input line 1
+02.
+
+
+LaTeX Warning: Citation `selectiveclassification2017' on page 5 undefined on in
+put line 104.
+
+
+LaTeX Warning: Citation `selectivenet2019' on page 5 undefined on input line 10
+4.
+
+
+LaTeX Warning: Citation `benjaminihochberg1995' on page 5 undefined on input li
+ne 104.
+
+[5] [6 <..//figures/fig2_h1_gap_amplification.pdf> <..//figures/fig3_ois_failur
+e_forest.pdf>] [7 <..//figures/fig4_selective_rejection.pdf>]
+
+LaTeX Warning: Citation `sam2023' on page 8 undefined on input line 204.
+
+
+LaTeX Warning: Citation `medicalsam2024' on page 8 undefined on input line 204.
+
+
+
+LaTeX Warning: Citation `sammedicalreview2025' on page 8 undefined on input lin
+e 204.
+
+
+LaTeX Warning: Citation `samu2024' on page 8 undefined on input line 204.
+
+
+LaTeX Warning: Citation `sammedicalreview2026' on page 8 undefined on input lin
+e 204.
+
+
+LaTeX Warning: Citation `samu2024' on page 8 undefined on input line 206.
+
+
+LaTeX Warning: Citation `kendall2017uncertainty' on page 8 undefined on input l
+ine 206.
+
+
+LaTeX Warning: Citation `structuraluncertainty2025' on page 8 undefined on inpu
+t line 206.
+
+
+LaTeX Warning: Citation `selectiveclassification2017' on page 8 undefined on in
+put line 208.
+
+
+LaTeX Warning: Citation `selectivenet2019' on page 8 undefined on input line 20
+8.
+
+[8 <..//figures/fig5_qualitative_examples.png (PNG copy)>] [9] (./main.bbl
+[10] [11]) [12] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )<c:/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/tex
+live/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2023
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2023/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2023/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2023/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi8.pfb><c:/texlive/2023/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi9.pfb><c:/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10
+.pfb><c:/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/t
+exlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><c:/texlive/202
+3/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2023/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2023/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr9.pfb><c:/texlive/2023/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmsy10.pfb><c:/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmsy7.pfb><c:/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pf
+b><c:/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on main.pdf (12 pages, 3552284 bytes).
+Transcript written on main.log.
+

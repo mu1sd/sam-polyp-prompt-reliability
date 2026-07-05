@@ -1,0 +1,2 @@
+Figure 3. Cluster-robust association between OIS and Dice-defined failure.
+The forest plot shows the association between OIS and Dice < 0.7 failure across 12 dataset-model-prompt-family strata. Points indicate OR0.1, defined as the odds ratio for Dice-defined failure per 0.1 increase in OIS, and horizontal lines indicate 95% confidence intervals. The dashed vertical line denotes OR = 1. All logistic regression models were adjusted for standardized perturbation severity and standardized predicted mask area, with image-level cluster-robust standard errors.

@@ -1,0 +1,4 @@
+dataset,clean_gap,perturbed_gap,gap_delta,ci_low,ci_high,p_value,n
+Kvasir-SEG,0.0485,0.0859,0.0374,0.0287,0.046,0.0001,1000
+CVC-ClinicDB,0.0166,0.0584,0.0419,0.0327,0.051,0.0001,612
+CVC-ColonDB,0.0167,0.0322,0.0155,0.0032,0.0284,0.0087,380

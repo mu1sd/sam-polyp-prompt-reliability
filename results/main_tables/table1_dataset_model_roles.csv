@@ -1,0 +1,4 @@
+dataset,n_images,primary_models,supplementary_models,role
+Kvasir-SEG,1000,MobileSAM; SAM-B,MedSAM H1-only,primary full-dataset analysis
+CVC-ClinicDB,612,MobileSAM; SAM-B,MedSAM H1-only,primary full-dataset analysis
+CVC-ColonDB,380,MobileSAM; SAM-B,none,primary full-dataset analysis

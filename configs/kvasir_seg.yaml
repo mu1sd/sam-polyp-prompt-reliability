@@ -1,0 +1,32 @@
+image_dir: ${KVASIR_SEG_ROOT}/images
+mask_dir: ${KVASIR_SEG_ROOT}/masks
+output_dir: results/kvasir_seg
+seed: 42
+image_size: 1024
+max_samples: null
+models:
+  - mobilesam
+  - sam
+model_weights:
+  mobilesam: ${MOBILESAM_CHECKPOINT}
+  sam: ${SAM_VIT_B_CHECKPOINT}
+model_repos:
+  mobilesam: ${MOBILESAM_REPO}
+  sam: ""
+device: cuda_if_available
+prompt_types:
+  - ideal_box
+  - box_shift
+  - box_scale
+box_shift_rhos: [0.05, 0.10, 0.20, 0.30]
+box_scales: [0.80, 1.00, 1.20, 1.50]
+main_rhos: [0.05, 0.10, 0.20]
+stress_rhos: [0.30]
+uncertainty:
+  jitter_times: 3
+  jitter_rhos: [0.02, 0.05]
+failure_thresholds: [0.5, 0.6, 0.7, 0.8]
+run_settings:
+  skip_unavailable_models: true
+  save_prediction_masks: true
+  save_debug_visualizations: true
